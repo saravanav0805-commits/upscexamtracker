@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC 120-Day Tracker (Jan 1 – Apr 30, 2027)</title>
+<style>
+:root{--bg:#f5f4ef;--card:#fff;--soft:#f1ede6;--text:#0f172a;--muted:#4b5563;--line:#dcd8cf;--accent:#3730a3;--head:#3730a3;--blue:#f0f9ff;--blueline:#bae6fd;--bluetext:#0369a1;--red:#be123c;--redbg:#fff1f2;--ok:#15803d}
+body.dark{--bg:#0f1218;--card:#191e29;--soft:#222938;--text:#e8ebf2;--muted:#a3adbf;--line:#303849;--accent:#6366f1;--head:#a5b4fc;--blue:#10283a;--blueline:#1e4a66;--bluetext:#7dd3fc;--red:#fda4af;--redbg:#3a1a22;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1392px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.kicker{color:var(--head);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+header h1{margin:4px 0 0;font-size:clamp(1.4rem,3vw,34px);line-height:1.25}
+.muted{color:var(--muted);font-size:14px}
+.label{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn,select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:600}
+select{background:var(--soft);font-weight:400;min-width:218px}
+button.primary,button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+#reset{background:var(--redbg);color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.stats b{font-size:28px}
+.stats p{margin:14px 0}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.tabs{margin:23px 0 20px}
+.tabs button{padding:12px 20px}
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.dayhead h2{margin:10px 0 0;font-size:24px}
+.pill{border:1px solid var(--blueline);background:var(--blue);color:var(--bluetext);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}
+.pill.pass{border-color:var(--accent);color:var(--head);background:transparent}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:20px 0}
+.slot{display:flex;gap:14px;align-items:flex-start}
+input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
+.slot>div{flex:1;min-width:0}
+.slothead{display:flex;gap:10px;align-items:flex-start}
+.slothead strong{flex:1}
+.slothead button{padding:4px 11px;font-size:13px}
+.time{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.body{margin-left:-34px}
+.body p{margin:12px 0 0;white-space:pre-wrap}
+.slot.done p{text-decoration:line-through;color:var(--muted)}
+.cabox{margin-top:12px;background:var(--blue);border:1px solid var(--blueline);color:var(--bluetext);border-radius:10px;padding:8px 14px;font-weight:600}
+.checkhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start}
+.checkhead h3{margin:0;font-size:19px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 15px}
+textarea,input[type=text]{width:100%;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit}
+input[type=text]{display:block;margin-top:6px;font-weight:400;text-transform:none;letter-spacing:0}
+#preview{font:14px/1.6 ui-monospace,Consolas,monospace;padding:13px 15px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.grid button{padding:8px;line-height:1.35}
+.grid button.full{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.hidden{display:none}
+@media(max-width:420px){.slots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">Integrated Prelims (GS + CSAT) &amp; Mains (GS I–IV · PSIR · 19-Mo CA · Essays)</div>
+      <h1>UPSC 120-Day Tracker (Jan 1 – Apr 30, 2027)</h1>
+    </div>
+    <div class="row">
+      <button id="theme">Dark Mode</button>
+      <button id="export">Export JSON</button>
+      <label class="btn">Import JSON<input id="import" type="file" accept=".json" hidden></label>
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="row tabs">
+    <button id="tabDaily" class="active">Daily View</button>
+    <button id="tabGrid">120-Day Explorer</button>
+  </div>
+
+  <main id="daily">
+    <div class="card dayhead">
+      <div>
+        <div class="row"><span class="pill pass" id="pass"></span><span class="pill" id="phase"></span></div>
+        <h2 id="title"></h2>
+      </div>
+      <div class="row">
+        <button id="prev">← Prev</button>
+        <select id="jump" aria-label="Choose day"></select>
+        <button id="next">Next →</button>
+        <button id="markDay" class="primary">Mark Day Done</button>
+      </div>
+    </div>
+    <div id="slots" class="slots"></div>
+    <div class="card">
+      <div class="checkhead">
+        <div>
+          <h3>Mentor Check-In</h3>
+          <div class="muted">Log daily misses, Prelims MCQ score, and 1 answer fix.</div>
+        </div>
+        <div class="row"><span class="muted" id="copied"></span><button id="copy" class="primary">Copy Check-In</button></div>
+      </div>
+      <div class="fields">
+        <label class="label">Missed<input type="text" id="missed" placeholder="e.g. None or Post-behaviouralism"></label>
+        <label class="label">MCQ Score<input type="text" id="mcq" placeholder="e.g. 12/15"></label>
+        <label class="label">Answer Fix<input type="text" id="fix" placeholder="e.g. Add Ashokan edict example"></label>
+      </div>
+      <textarea id="preview" rows="1" readonly aria-label="Check-in text"></textarea>
+    </div>
+  </main>
+
+  <main id="explorer" class="hidden">
+    <div class="card"><div class="grid" id="grid"></div></div>
+  </main>
+</div>
+
+<script>
+/* ===== PLAN DATA: edit these lists to change the schedule ===== */
+const TOTAL = 120, KEY = 'upsc120';
+const GS = [
+  'GS-I: Art, Architecture & Modern History (1857–1947)',
+  'GS-II: Constitution, Polity & Governance',
+  'GS-III: Economy & Agriculture',
+  'GS-I: Indian & World Geography',
+  'GS-III: Environment, Ecology & Disaster Management',
+  'GS-III: Science & Technology, Internal Security',
+  'CSAT: Comprehension, Reasoning & Numeracy'
+];
+const PSIR = [
+  'Paper I-A: Political Theory approaches & theories of State',
+  'Paper I-A: Justice, Equality, Rights, Democracy',
+  'Paper I-A: Western Political Thought',
+  'Paper I-B: Indian Political Thought',
+  'Paper I-B: Indian Government & Politics',
+  'Paper II-A: Comparative Politics & International Relations',
+  'Paper II-B: India and the World'
+];
+const ETHICS = [
+  'Essence, determinants & consequences of Ethics; human values',
+  'Attitude and aptitude',
+  'Emotional intelligence',
+  'Moral thinkers (India & world)',
+  'Public service values & ethics in administration',
+  'Probity in governance',
+  'Case studies'
+];
+const CA = [ /* [last week, segment] */
+  [3,'Segment A | Aug–Oct 2025'], [6,'Segment B | Nov 2025–Jan 2026'],
+  [9,'Segment C | Feb–Apr 2026'], [12,'Segment D | May–Jul 2026'],
+  [14,'Segment E | Aug–Oct 2026'], [17,'Segment F | Nov 2026–Feb 2027']
+];
+const ESSAYS = [
+  'Freedom without responsibility','Technology and human dignity','Federalism as a living idea',
+  'Growth and the environment','Education and social mobility','The ethics of public office',
+  'Women and nation-building','Democracy beyond elections','India in a multipolar world',
+  'Science and tradition','Justice delayed','Cities and the future','Media and truth',
+  'Health as national wealth','Unity in diversity','Change begins within','The cost of silence'
+];
+
+/* ===== DATES ===== */
+const dateOf = d => new Date(2027, 0, d);
+const fmt = (date, o) => date.toLocaleDateString('en-US', o);
+const weekOf = d => Math.min(17, Math.ceil(d / 7));
+const passOf = d => d <= 70 ? 'Pass 1' : d <= 105 ? 'Pass 2' : 'Pass 3';
+const short = d => fmt(dateOf(d), {month:'short', day:'numeric'});
+const range = (a, b) => `${short(a)}–${dateOf(a).getMonth() === dateOf(b).getMonth() ? dateOf(b).getDate() : short(b)}`;
+
+function caText(d) {
+  const w = weekOf(d), seg = CA.find(s => w <= s[0])[1];
+  const start = (w - 1) * 7 + 1, end = w === 17 ? TOTAL : w * 7;
+  return `${seg} + live ${range(start, end)}.`;
+}
+
+function slotsFor(d) {
+  const i = d - 1, pass = passOf(d);
+  const gsTail = pass === 'Pass 1' ? 'Active recall notes + 15–20 topic-matched Prelims PYQs.'
+    : pass === 'Pass 2' ? 'Revise notes + 30 mixed PYQs.' : 'Rapid revision + full-length mock practice.';
+  const list = [
+    ['gs','GS Static + Prelims PYQs','3.5 hrs', `${GS[i % 7]} — ${gsTail}`],
+    ['psir','PSIR Optional','2.5 hrs', `PSIR Optional — ${PSIR[i % 7]}${d === 1 ? ' (thinkers, debates & current linkages)' : ''}.`],
+    ['mains','Daily Mains Answer (1/day)','30 min','Write 1 timed Mains answer (10-marker ~150w in 7m or 15-marker ~250w in 11m) + review structure.'],
+    ['ethics','GS-IV Ethics','1 hr', `GS-IV Ethics — ${ETHICS[i % 7]} + 4 vocabulary sentences or 1 case outline.`],
+    ['ca',`Daily CA (W${weekOf(d)})`,'1 hr', caText(d)],
+    ['recall','Night Recall & Error Log','45 min', `Closed-book recall of Day ${d} single-liners; log 2–3 recurring misses in error log.`]
+  ];
+  if (dateOf(d).getDay() === 0) {
+    const n = Math.floor((d - 3) / 7); /* first Sunday is Day 3 */
+    list.push(['essay',`Sunday Essay E${n + 1}`,'3 hrs', `Write 1 full essay: "${ESSAYS[n]}".`]);
+  }
+  return list;
+}
+
+/* ===== STATE ===== */
+const blank = () => ({done:{}, edits:{}, notes:{}, dark:false});
+let state = blank(), day = 1;
+
+function clean(data) {
+  const s = blank();
+  for (const k of ['done','edits','notes'])
+    if (data && typeof data[k] === 'object' && data[k]) s[k] = data[k];
+  s.dark = !!(data && data.dark);
+  return s;
+}
+try { state = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const today = Math.floor((new Date().setHours(0,0,0,0) - dateOf(1)) / 864e5 + 1.5);
+if (today >= 1 && today <= TOTAL) day = today;
+
+/* ===== RENDER ===== */
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+}
+const key = (d, id) => d + ':' + id;
+const dayDone = d => slotsFor(d).every(s => state.done[key(d, s[0])]);
+
+function renderStats() {
+  let all = 0, total = 0, mains = 0, essays = 0, ca = 0;
+  for (let d = 1; d <= TOTAL; d++) for (const [id] of slotsFor(d)) {
+    total++;
+    if (!state.done[key(d, id)]) continue;
+    all++;
+    if (id === 'mains') mains++;
+    if (id === 'essay') essays++;
+    if (id === 'ca') ca++;
+  }
+  const items = [
+    ['Overall Tasks Completed', all, total, ` (${Math.round(all / total * 100)}%)`],
+    ['Daily Mains Answers (1/day)', mains, TOTAL, ''],
+    ['Sunday Essays (E1–E17)', essays, 17, ''],
+    ['19-Month CA (Aug 2025 – Feb 2027)', ca, TOTAL, ' days (W1–W17)']
+  ];
+  $('stats').replaceChildren(...items.map(([label, n, max, extra]) => {
+    const fill = el('i'); fill.style.width = (n / max * 100) + '%';
+    return el('div', {className:'card'},
+      el('div', {className:'label', textContent:label}),
+      el('p', {}, el('b', {textContent:n}), el('span', {className:'muted', textContent:` / ${max}${extra}`})),
+      el('div', {className:'bar'}, fill));
+  }));
+}
+
+function renderDay() {
+  $('pass').textContent = `${passOf(day)} · W${weekOf(day)}`;
+  $('phase').textContent = caText(day).slice(0, -1);
+  $('jump').value = day;
+  $('title').textContent = `Day ${day} — ${fmt(dateOf(day), {weekday:'short', month:'short', day:'numeric', year:'numeric'})}`;
+  $('prev').disabled = day === 1;
+  $('next').disabled = day === TOTAL;
+  $('markDay').textContent = dayDone(day) ? 'Unmark Day' : 'Mark Day Done';
+
+  $('slots').replaceChildren(...slotsFor(day).map(([id, name, time, text], n) => {
+    const k = key(day, id);
+    const box = el('input', {type:'checkbox', checked:!!state.done[k], ariaLabel:name});
+    box.onchange = () => { state.done[k] = box.checked; save(); render(); };
+    const body = el('p', {textContent: state.edits[k] ?? text});
+    const edit = el('button', {textContent:'Edit'});
+    edit.onclick = () => {
+      const area = el('textarea', {rows:3, value: state.edits[k] ?? text});
+      body.replaceChildren(area);
+      edit.textContent = 'Save';
+      area.focus();
+      edit.onclick = () => {
+        const v = area.value.trim();
+        if (v && v !== text) state.edits[k] = v; else delete state.edits[k];
+        save(); renderDay();
+      };
+    };
+    const content = el('div', {className:'body'});
+    if (id === 'ca') content.append(el('div', {className:'cabox', textContent:`W${weekOf(day)} · ${caText(day).slice(0, -1)}`}));
+    content.append(body);
+    return el('div', {className:'card slot' + (state.done[k] ? ' done' : '')}, box,
+      el('div', {},
+        el('div', {className:'slothead'},
+          el('strong', {textContent:`Slot ${n + 1} · ${name}`}),
+          el('span', {className:'time', textContent:time}), edit),
+        content));
+  }));
+
+  const note = state.notes[day] || {};
+  for (const f of ['missed','mcq','fix']) $(f).value = note[f] || '';
+  $('copied').textContent = '';
+  renderPreview();
+}
+
+function renderPreview() {
+  const n = state.notes[day] || {};
+  $('preview').value = `Day ${day} ${dayDone(day) ? 'done' : 'in progress'} | Missed: ${n.missed || 'None'} | MCQ score: ${n.mcq || 'Pending'} | Answer fix: ${n.fix || 'Pending'}`;
+}
+
+function renderGrid() {
+  $('grid').replaceChildren(...Array.from({length:TOTAL}, (_, i) => {
+    const d = i + 1;
+    const b = el('button', {className:(dayDone(d) ? 'full ' : '') + (d === day ? 'active' : '')},
+      el('strong', {textContent:'Day ' + d}), el('br'),
+      el('span', {textContent: short(d) + (dayDone(d) ? ' ✓' : '')}));
+    b.onclick = () => { day = d; showTab('daily'); render(); };
+    return b;
+  }));
+}
+
+function render() {
+  document.body.classList.toggle('dark', state.dark);
+  $('theme').textContent = state.dark ? 'Light Mode' : 'Dark Mode';
+  renderStats(); renderDay(); renderGrid();
+}
+
+function showTab(name) {
+  $('daily').classList.toggle('hidden', name !== 'daily');
+  $('explorer').classList.toggle('hidden', name === 'daily');
+  $('tabDaily').classList.toggle('active', name === 'daily');
+  $('tabGrid').classList.toggle('active', name !== 'daily');
+}
+
+/* ===== EVENTS ===== */
+$('tabDaily').onclick = () => showTab('daily');
+$('tabGrid').onclick = () => showTab('grid');
+$('prev').onclick = () => { day--; render(); };
+$('next').onclick = () => { day++; render(); };
+for (let d = 1; d <= TOTAL; d++)
+  $('jump').add(new Option(`Day ${d} · ${short(d)} (${fmt(dateOf(d), {weekday:'short'})})`, d));
+$('jump').onchange = e => { day = Number(e.target.value); render(); };
+$('markDay').onclick = () => {
+  const value = !dayDone(day);
+  for (const [id] of slotsFor(day)) state.done[key(day, id)] = value;
+  save(); render();
+};
+for (const f of ['missed','mcq','fix']) $(f).oninput = e => {
+  (state.notes[day] ??= {})[f] = e.target.value;
+  save(); renderPreview();
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('preview').value); $('copied').textContent = 'Copied'; }
+  catch (e) { $('preview').select(); $('copied').textContent = 'Press Ctrl+C to copy'; }
+};
+$('theme').onclick = () => { state.dark = !state.dark; save(); render(); };
+$('export').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+  el('a', {href:url, download:'upsc-tracker-backup.json'}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$('import').onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !data.done) throw new Error('not a backup');
+    state = clean(data); save(); render();
+  } catch (err) { alert('That file is not a valid tracker backup.'); }
+  e.target.value = '';
+};
+$('reset').onclick = () => {
+  if (confirm('Erase all progress, edits and check-ins?')) { state = blank(); save(); render(); }
+};
+
+render();
+</script>
+<script>
+/* Add-on: backlog, MCQ chart, streak, offline install, sync. Load after the tracker's own script. */
+(() => {
+document.head.append(
+  el('link', {rel:'manifest', href:'manifest.json'}),
+  el('link', {rel:'apple-touch-icon', href:'icon-192.png'}),
+  el('meta', {name:'theme-color', content:'#3730a3'}),
+  el('style', {textContent:'.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.item span{flex:1}#scores svg{width:100%;height:auto;font-size:12px}'}));
+
+const tabs = document.querySelector('.tabs');
+for (const [view, tab, label] of [['backlog','tabBacklog','Backlog'], ['scores','tabScores','MCQ Scores']]) {
+  tabs.append(el('button', {id:tab, textContent:label, onclick:() => showTab(view)}));
+  document.querySelector('.wrap').append(el('main', {id:view, className:'hidden'}, el('div', {className:'card', id:view + 'Body'})));
+}
+const baseTab = showTab;
+showTab = name => {
+  baseTab(name);
+  const extra = name === 'backlog' || name === 'scores';
+  if (extra) { $('explorer').classList.add('hidden'); $('tabGrid').classList.remove('active'); }
+  $('backlog').classList.toggle('hidden', name !== 'backlog');
+  $('scores').classList.toggle('hidden', name !== 'scores');
+  $('tabBacklog').classList.toggle('active', name === 'backlog');
+  $('tabScores').classList.toggle('active', name === 'scores');
+};
+
+/* Streak */
+function streakCard() {
+  let d = Math.min(today, TOTAL), now = 0, best = 0, run = 0;
+  if (d >= 1 && !dayDone(d)) d--; /* today is still open */
+  while (d >= 1 && dayDone(d)) { now++; d--; }
+  for (let i = 1; i <= TOTAL; i++) { run = dayDone(i) ? run + 1 : 0; best = Math.max(best, run); }
+  return el('div', {className:'card'},
+    el('div', {className:'label', textContent:'Day streak'}),
+    el('p', {}, el('b', {textContent:now}), el('span', {className:'muted', textContent:` days in a row (best ${best})`})));
+}
+
+/* Backlog */
+function backlog() {
+  const rows = [];
+  let count = 0;
+  for (let d = 1; d < Math.min(today, TOTAL + 1); d++) {
+    const open = slotsFor(d).filter(s => !state.done[key(d, s[0])]);
+    if (!open.length) continue;
+    rows.push(el('div', {className:'item'},
+      el('span', {}, el('strong', {textContent:`Day ${d} · ${short(d)}`})),
+      el('button', {textContent:'Open day', onclick:() => { day = d; showTab('daily'); render(); }})));
+    for (const [id, name, time] of open) {
+      count++;
+      const box = el('input', {type:'checkbox', ariaLabel:`Day ${d} ${name}`});
+      box.onchange = () => { state.done[key(d, id)] = true; save(); render(); };
+      rows.push(el('div', {className:'item'}, box, el('span', {textContent:name}), el('small', {className:'muted', textContent:time})));
+    }
+  }
+  $('tabBacklog').textContent = count ? `Backlog (${count})` : 'Backlog';
+  $('backlogBody').replaceChildren(...(rows.length ? rows : ['No backlog. Unfinished tasks from earlier days will appear here.']));
+}
+
+/* MCQ chart: accepts 12/15 or 80% */
+function score(text) {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(?:\/\s*(\d+(?:\.\d+)?)|%)\s*$/.exec(text || '');
+  if (!m) return null;
+  const p = m[2] ? m[1] / m[2] * 100 : Number(m[1]);
+  return p >= 0 && p <= 100 ? p : null;
+}
+function chart() {
+  const pts = [];
+  for (let d = 1; d <= TOTAL; d++) { const p = score(state.notes[d]?.mcq); if (p !== null) pts.push([d, p]); }
+  if (!pts.length) { $('scoresBody').textContent = 'No scores yet. Enter an MCQ score such as 12/15 or 80% in Mentor Check-In.'; return; }
+  const avg = a => Math.round(a.reduce((s, q) => s + q[1], 0) / a.length);
+  const last = pts[pts.length - 1], half = Math.floor(pts.length / 2);
+  let text = `Latest: ${Math.round(last[1])}% on Day ${last[0]}.`;
+  if (half) text += ` Earlier scores averaged ${avg(pts.slice(0, half))}%, recent ones ${avg(pts.slice(half))}%.`;
+  const x = i => 40 + (pts.length === 1 ? 280 : i * 560 / (pts.length - 1)), y = p => 210 - p * 2;
+  const grid = [0,25,50,75,100].map(v => `<line x1="40" x2="600" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v) + 4}" fill="var(--muted)">${v}%</text>`).join('');
+  const dots = pts.map(([d, p], i) => `<circle cx="${x(i)}" cy="${y(p)}" r="4" fill="var(--accent)"><title>Day ${d}: ${Math.round(p)}%</title></circle>`).join('');
+  $('scoresBody').innerHTML = `<p>${text}</p><svg viewBox="0 0 612 220" role="img" aria-label="${text}">${grid}<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts.map((q, i) => x(i) + ',' + y(q[1])).join(' ')}"/>${dots}</svg>`;
+}
+$('mcq').addEventListener('input', chart);
+
+const baseRender = render;
+render = () => { baseRender(); $('stats').append(streakCard()); backlog(); chart(); };
+
+/* Sync through a secret GitHub Gist. Each entry keeps its own change time, so the newest edit wins. */
+const TOKEN = KEY + 'token', META = KEY + 'meta', FILE = 'upsc-tracker-sync.json', KINDS = ['done','edits','notes'];
+const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const write = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+const flat = () => Object.fromEntries(KINDS.flatMap(k => Object.entries(state[k]).map(([id, v]) => [k + '|' + id, JSON.stringify(v)])));
+let meta = null;
+try { meta = JSON.parse(read(META)); } catch (e) {}
+const first = !meta;
+meta ??= {snap:{}, t:{}};
+function stamp(time = Date.now()) {
+  const cur = flat();
+  let changed = false;
+  for (const k of new Set([...Object.keys(cur), ...Object.keys(meta.snap)]))
+    if (cur[k] !== meta.snap[k]) { meta.t[k] = time; changed = true; }
+  meta.snap = cur;
+  if (changed) write(META, JSON.stringify(meta));
+  return changed;
+}
+stamp(first ? 1 : Date.now());
+
+const msg = el('div', {className:'muted', role:'status'});
+const button = el('button', {textContent: read(TOKEN) ? 'Sync settings' : 'Set up sync'});
+document.querySelector('header .row').prepend(button);
+document.querySelector('header').after(msg);
+
+async function api(path, options = {}) {
+  const r = await fetch('https://api.github.com' + path, {...options, cache:'no-store',
+    headers:{Authorization:'Bearer ' + read(TOKEN), Accept:'application/vnd.github+json'}});
+  if (!r.ok) throw new Error(r.status === 401 ? 'token rejected' : 'GitHub error ' + r.status);
+  return r.json();
+}
+let busy = false, pending = false;
+async function sync() {
+  if (!read(TOKEN) || busy) return;
+  busy = true;
+  try {
+    const found = (await api('/gists?per_page=100')).find(g => g.files[FILE]);
+    const remote = found ? JSON.parse((await api('/gists/' + found.id)).files[FILE].content) : {snap:{}, t:{}};
+    stamp();
+    let changed = false;
+    for (const k in remote.t) {
+      if (remote.t[k] <= (meta.t[k] || 0)) continue;
+      const [kind, id] = k.split('|');
+      if (!KINDS.includes(kind)) continue;
+      if (remote.snap[k] !== meta.snap[k]) changed = true;
+      if (k in remote.snap) state[kind][id] = JSON.parse(remote.snap[k]); else delete state[kind][id];
+      meta.t[k] = remote.t[k];
+    }
+    meta.snap = flat();
+    write(META, JSON.stringify(meta));
+    write(KEY, JSON.stringify(state));
+    if (changed) render();
+    const content = JSON.stringify(meta);
+    if (!found || content !== JSON.stringify(remote))
+      await api(found ? '/gists/' + found.id : '/gists', {method: found ? 'PATCH' : 'POST',
+        body: JSON.stringify({public:false, files:{[FILE]:{content}}})});
+    pending = false;
+    msg.textContent = 'Synced at ' + new Date().toLocaleTimeString();
+  } catch (e) { msg.textContent = `Not synced (${e.message}). Progress is saved on this device.`; }
+  busy = false;
+}
+button.onclick = () => {
+  const v = prompt('Paste a GitHub token with only the "gist" permission. Leave empty to turn sync off.');
+  if (v === null) return;
+  write(TOKEN, v.trim());
+  button.textContent = read(TOKEN) ? 'Sync settings' : 'Set up sync';
+  msg.textContent = read(TOKEN) ? 'Syncing…' : 'Sync is off.';
+  sync();
+};
+setInterval(() => { if (stamp()) pending = true; if (pending) sync(); }, 5000);
+addEventListener('online', sync);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+sync();
+})();
+</script>
+</body>
+</html>
