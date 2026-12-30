@@ -57,6 +57,43 @@ input[type=text]{display:block;margin-top:6px;font-weight:400;text-transform:non
 .hidden{display:none}
 @media(max-width:420px){.slots{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap">
+<style>
+/* ===== DESIGN: delete this block to return to the old look ===== */
+:root{--bg:#eef1f7;--card:#fff;--soft:#f3f5fa;--text:#14213d;--muted:#55607a;--line:#d8deea;--accent:#1f4e9c;--head:#1f4e9c;--gold:#f2a81d;--ok:#1b7f5c}
+body.dark{--bg:#0e1526;--card:#172038;--soft:#202b47;--text:#e9edf7;--muted:#a7b1c9;--line:#2e3a5a;--accent:#4c7fd6;--head:#9dbcf5}
+body{font-family:"Mukta Malar","Segoe UI",system-ui,sans-serif;font-size:16px}
+header{background:#14213d;color:#fff;border:0;border-bottom:6px solid var(--gold);border-radius:18px;padding:22px 22px 18px;align-items:center}
+header h1{font-weight:800}
+.kicker{color:#ffd27a;text-transform:none;letter-spacing:0;font-weight:600}
+header button,header .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+header #reset{background:transparent;color:#ffb4bd}
+.label{text-transform:none;letter-spacing:0;font-size:14px}
+.card{box-shadow:none}
+.stats b{font-size:34px;color:var(--head);font-variant-numeric:tabular-nums}
+.bar i{background:var(--gold)}
+.tabs{gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px}
+.tabs button{flex:1;border:0;background:transparent}
+.tabs button.active{background:var(--accent)}
+.dayhead{border-left:8px solid var(--gold)}
+.slot{border-top:5px solid var(--c,var(--accent))}
+.slot:nth-child(2){--c:#7a4fb5}.slot:nth-child(3){--c:#c2452d}.slot:nth-child(4){--c:#1b7f5c}
+.slot:nth-child(5){--c:#0e7c93}.slot:nth-child(6){--c:#8a6d1d}.slot:nth-child(7){--c:#b03a72}
+.slot.done{background:var(--soft);border-top-color:var(--ok)}
+.grid button.full{background:var(--ok);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){
+.wrap{padding:10px}
+header .row{width:100%}
+header .row>*{flex:1 1 40%;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr}
+.tabs button{padding:10px}
+.stats{grid-template-columns:1fr 1fr;gap:10px}
+.stats .card{padding:12px}.stats b{font-size:26px}
+#jump{width:100%;min-width:0}
+.stats .card:last-child:nth-child(odd){grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
