@@ -557,41 +557,7 @@ sync();
 })();
 </script>
 <style>
-#exam{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-#exam div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:10px 14px}
-#exam b{display:block;font-size:30px;line-height:1.2;color:var(--head)}
-#exam span{font-size:14px;color:var(--muted)}
 #preview,.fields input{background-image:linear-gradient(transparent 95%,var(--line) 95%);background-size:100% 1.6em}
 </style>
-<style>
-#exam{justify-content:center;background:radial-gradient(circle at 50% 0,#2b4a86,#14213d 70%);border-radius:20px;padding:18px 12px 20px;color:#fff}
-#exam p{flex:1 1 100%;margin:0;text-align:center;font-size:20px;font-weight:800;color:#ffd27a}
-#exam div{flex:1 1 0;min-width:0;max-width:220px;background:none;border:0;padding:0;text-align:center}
-#exam i{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;max-width:150px;aspect-ratio:1;margin:8px auto;border-radius:50%;font-style:normal;background:radial-gradient(closest-side,#14213d 82%,transparent 83%),conic-gradient(#f2a81d var(--p),rgba(255,255,255,.18) 0);border:3px solid #f2a81d;box-shadow:0 0 24px rgba(242,168,29,.35)}
-#exam b{font-size:44px;line-height:1;color:#fff}
-#exam small{color:#ffd27a;font-size:13px}
-#exam strong{display:block;font-size:18px}
-#exam span{color:#c9d3ea;font-size:13px}
-</style>
-<script>
-(() => {
-  /* UPSC 2027 calendar dates; change here if UPSC revises them */
-  const box = document.createElement('section'); box.id = 'exam';
-  const draw = () => {
-    const now = new Date().setHours(0,0,0,0);
-    box.innerHTML = [['Prelims', new Date(2027,4,23), '23 May 2027'], ['Mains', new Date(2027,7,20), '20 August 2027']]
-      .map(([name, date, label]) => {
-        const n = Math.round((date - now) / 864e5);
-        /* ring fills from 1 Jan 2027 to exam day */
-        const start = new Date(2027,0,1);
-        const pct = Math.max(0, Math.min(100, (now - start) / (date - start) * 100));
-        return `<div><i style="--p:${pct}%"><b>${n > 0 ? n : n === 0 ? 'Today' : 'Done'}</b><small>${n > 0 ? 'days left' : ''}</small></i><strong>${name}</strong><span>${label}</span></div>`;
-      }).join('');
-    box.insertAdjacentHTML('afterbegin', '<p>Your road to the services</p>');
-  };
-  draw(); setInterval(draw, 60000);
-  document.querySelector('header').after(box);
-})();
-</script>
 </body>
 </html>
